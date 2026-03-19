@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>С 23 февраля!</title>
+  <style>
+    :root {
+      --bg1: #020613;
+      --bg2: #0c193f;
+      --text: #e9f5ff;
+      --accent: #76c7ff;
+      --special: #ffd99d;
+      --panel: rgba(8, 15, 35, 0.88);
+      --border: rgba(82, 163, 255, 0.45);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 25% 20%, rgba(131, 196, 255, 0.18), transparent 38%), linear-gradient(180deg, var(--bg1), var(--bg2));
+      color: var(--text);
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+    .stars {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(#fff 1.1px, transparent 1.2px), radial-gradient(#fff 0.8px, transparent 0.8px);
+      background-size: 132px 132px, 76px 76px;
+      opacity: 0.55;
+      animation: stars 20s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes stars { 0% { transform: translateY(0); } 100% { transform: translateY(-140px); } }
+    .container {
+      position: relative;
+      z-index: 2;
+      width: min(1040px,100%);
+      background-image: linear-gradient(to bottom, rgba(8, 15, 35, 0.92), rgba(8, 15, 35, 0.88)), url('https://i.pinimg.com/736x/22/00/fc/2200fccc612374b9b11b9fce74dceed0.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 0 34px rgba(2, 101, 170, 0.35);
+      overflow: hidden;
+      padding: 26px;
+      color: var(--text);
+      backdrop-filter: blur(2px);
+    }
+    .glow1, .glow2 { position: absolute; border-radius: 50%; pointer-events: none; }
+    .glow1 { width: 220px; height: 220px; top: -80px; right: -80px; background: radial-gradient(circle, rgba(113,205,255,0.32), transparent 60%); animation: pulse 8s ease-in-out infinite; }
+    .glow2 { width: 190px; height: 190px; bottom: -70px; left: -70px; background: radial-gradient(circle, rgba(255,205,108,0.24), transparent 60%); animation: pulse 9s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{transform:scale(1);opacity:0.8;}50%{transform:scale(1.2);opacity:0.32;}}
+    .laser { position:absolute; width:220%; height:2px; background:linear-gradient(90deg, transparent, #78c8ff, transparent); filter:blur(1.8px); animation:beam 2.6s ease-in-out infinite; opacity:0.78; }
+    .laser:nth-child(4){top:30%;left:-55%;transform:rotate(8deg);animation-delay:.2s;}
+    .laser:nth-child(5){top:62%;left:-49%;transform:rotate(-4deg);animation-delay:.42s;}
+    @keyframes beam {0%{left:-132%;opacity:0;}35%{left:5%;opacity:.82;}58%{left:40%;opacity:.56;}100%{left:148%;opacity:0;}}
+    .header { text-align:center; margin-bottom:16px; }
+    .header h1 { margin:0; font-size:clamp(2rem,4vw,2.9rem); font-family:'Orbitron',sans-serif; letter-spacing:.08em; color:#b7e5ff; text-shadow:0 0 16px rgba(96,184,255,.8); }
+    .header p { margin-top:8px; color:#d2ebff; font-size:1.04rem; }
+    .poem { width:min(760px,100%); margin:0 auto; padding:20px; background:rgba(11,18,42,.9); border:1px solid rgba(126,186,255,.28); border-radius:14px; box-shadow:inset 0 0 10px rgba(0,124,230,.25); text-align:center; line-height:1.7; }
+    .poem p { margin:10px 0; font-size:1.05rem; }
+    .poem strong { color: var(--special); }
+    .image-box { margin-top:16px; border:1px solid rgba(93,167,255,.28); border-radius:12px; overflow:hidden; }
+    .image-box img { width:100%; display:block; }
+    .yoda {
+      position: absolute;
+      right: 22px;
+      top: 32%;
+      width: 84px;
+      pointer-events: none;
+      opacity: 0.97;
+      animation: yoda-float 3.8s ease-in-out infinite;
+      z-index: 3;
+      border-radius: 50%;
+      box-shadow: 0 0 16px rgba(119, 211, 177, 0.55);
+    }
+    @keyframes yoda-float { 0%,100% { transform: translateY(0) rotate(-2deg); } 45% { transform: translateY(-11px) rotate(2deg); } 90% { transform: translateY(-5px) rotate(-1deg); } }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(120%);
+      background: rgba(13, 32, 60, 0.86);
+      color: #fff;
+      border: 1px solid rgba(130, 217, 255, 0.45);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 0 18px rgba(44, 158, 255, 0.45);
+      pointer-events: none;
+      animation: toast-in 0.7s ease-out 0.8s forwards, toast-out 0.7s ease-in 6s forwards;
+      z-index: 999;
+    }
+    @keyframes toast-in { 0% { transform: translateX(-50%) translateY(120%); opacity: 0; } 100% { transform: translateX(-50%) translateY(0); opacity: 1; }}
+    @keyframes toast-out { 0% { opacity: 1; } 100% { opacity: 0; transform: translateX(-50%) translateY(120%); }}
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="container">
+    <div class="glow1"></div>
+    <div class="glow2"></div>
+    <div class="laser"></div>
+    <div class="laser"></div>
+    <div class="laser"></div>
+
+    <header class="header">
+      <h1>С 23 февраля!</h1>
+    </header>
+
+    <section class="poem">
+      <p>В космосе и в коде, <strong>высшие силы — ваши друзья</strong>,</p>
+      <p>В этот день героев поздравляем — <strong>вы команда, достойная звёзд</strong>.</p>
+      <p>Пусть <strong>световые мечи</strong> освещают путь,</p>
+      <p>И код ваш станет искусством, которое <strong>вдохновляет и зовёт</strong>.</p>
+    </section>
+
+    <div class="image-box">
+      <img src="https://i.pinimg.com/736x/22/00/fc/2200fccc612374b9b11b9fce74dceed0.jpg" alt="Звездные войны космическая сцена" />
+    </div>
+  </div>
+  <div class="toast">С праздником, коллеги!</div>
+</body>
+</html>
